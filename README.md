@@ -133,3 +133,13 @@ Os ficheiros que a pessoa preenche vêm em PT+EN. Todos os outros estão em ingl
 ## EN — File languages
 
 Files the person fills in are PT+EN. All other files are in English. `pt.desktop.yaml` is the translation itself, so it is in Portuguese.
+
+---
+
+## Licence / License
+
+HermesBackBoneKit's own source code, templates, documentation and project-owned assets are released under the **Apache License 2.0**. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+
+`MachineProfileEditor.exe` includes third-party components whose licences remain in force. Their notices are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and reproduced in [`THIRD_PARTY_LICENSES/`](THIRD_PARTY_LICENSES/).
+
+The editor is open source: its buildable source is [`MachineProfileEditor.py`](MachineProfileEditor.py).

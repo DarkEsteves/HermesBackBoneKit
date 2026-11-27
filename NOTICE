@@ -1,0 +1,11 @@
+HermesBackBoneKit
+Copyright 2026 Bruno Esteves
+
+The HermesBackBoneKit source code, templates, documentation and project-owned assets are licensed under the Apache License, Version 2.0. See LICENSE.
+
+The distributed MachineProfileEditor.exe includes third-party components. Their respective licences remain in force:
+
+- pywebview 6.2.1 — BSD 3-Clause License. See THIRD_PARTY_LICENSES/pywebview-BSD-3-Clause.txt.
+- PyInstaller 6.21.0 bootloader and runtime hooks — GPLv2-or-later with the PyInstaller bootloader exception. See THIRD_PARTY_LICENSES/PyInstaller-COPYING.txt.
+
+Third-party names and trademarks belong to their respective owners. This notice does not grant trademark rights.
