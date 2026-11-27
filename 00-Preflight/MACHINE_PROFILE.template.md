@@ -1,20 +1,20 @@
 # Perfil da Máquina e do Utilizador / Machine & User Profile
 
 > **Para que serve / What this is for**  
-> Preenche este ficheiro antes de uma IA configurar o Hermes. Ele dá à IA os factos necessários para escolher uma instalação compatível, segura e fácil de manter.  
-> Fill this in before asking an AI to configure Hermes. It gives the AI the facts it needs to choose a compatible, safe and maintainable setup.
+> Preenche este ficheiro antes de um Agente de IA configurar o Hermes. Ele dá ao Agente de IA os factos necessários para escolher uma instalação compatível, segura e fácil de manter.  
+> Fill this in before asking an AI agent to configure Hermes. It gives the AI agent the facts it needs to choose a compatible, safe and maintainable setup.
 >
 > **Não colocar aqui / Do not put here**  
 > Não escrevas palavras-passe, API keys, tokens, cookies, ficheiros `.env` reais, conversas, bases de dados, sessões nem documentos privados.  
 > Do not put passwords, API keys, tokens, cookies, real `.env` files, conversations, databases, sessions or private documents here.
 >
 > **Como usar / How to use**  
-> Assinala as opções e responde apenas ao que souberes. A IA deve confirmar os dados técnicos no próprio PC; este ficheiro é uma intenção e uma base de decisão, não substitui verificações reais.  
-> Tick the options and answer only what you know. The AI must verify technical details on the actual PC; this file is intent and decision context, not a replacement for live checks.
+> Assinala as opções e responde apenas ao que souberes. O Agente de IA deve confirmar os dados técnicos no próprio PC; este ficheiro é uma intenção e uma base de decisão, não substitui verificações reais.  
+> Tick the options and answer only what you know. The AI agent must verify technical details on the actual PC; this file is intent and decision context, not a replacement for live checks.
 >
 > **Regra de prioridade / Priority rule**  
-> Se assinalares **“Opção rápida — Só tradução PT-PT”** na **Escolha rápida no topo**, **todas as outras opções deste ficheiro ficam sem efeito**. A IA ignora todas as secções, não faz perguntas, não preenche inventários e não instala nada além da tradução. O único guia é `03-Translation-Only/TRANSLATION_ONLY.md`. A própria opção assinalada é a autorização; não é preciso assinar a declaração final.  
-> If you tick **“Quick option — PT-PT translation only”** in the **Quick choice at the top**, **every other option in this file is void**. The AI ignores all sections, asks nothing, fills in no inventories and installs nothing beyond the translation. The only guide is `03-Translation-Only/TRANSLATION_ONLY.md`. The ticked option itself is the authorisation; the final declaration does not need signing.
+> Se assinalares **“Opção rápida — Só tradução PT-PT”** na **Escolha rápida no topo**, **todas as outras opções deste ficheiro ficam sem efeito**. O Agente de IA ignora todas as secções, não faz perguntas, não preenche inventários e não instala nada além da tradução. O único guia é `03-Translation-Only/TRANSLATION_ONLY.md`. A própria opção assinalada é a autorização; não é preciso assinar a declaração final.  
+> If you tick **“Quick option — PT-PT translation only”** in the **Quick choice at the top**, **every other option in this file is void**. The AI agent ignores all sections, asks nothing, fills in no inventories and installs nothing beyond the translation. The only guide is `03-Translation-Only/TRANSLATION_ONLY.md`. The ticked option itself is the authorisation; the final declaration does not need signing.
 
 > **Opções mutuamente exclusivas / Mutually exclusive options:** em cada grupo de opções, assinalar **no máximo uma**. Se assinalares “Nenhuma”, as restantes do mesmo grupo ficam sem efeito. Em caso de conflito, a regra da tradução acima prevalece sobre todas.  
 > **Mutually exclusive options:** tick **at most one** option in each group. If you tick “None”, the other options in that group are void. In case of conflict, the translation rule above prevails over everything.
@@ -53,7 +53,7 @@
 
 | Sistema / System | O que é e o que faz / What it is and what it does | Como funciona, em linguagem simples / How it works, in plain language |
 |---|---|---|
-| **Memória básica do Hermes / Built-in Hermes memory** | A memória local simples do Hermes, guardada em `MEMORY.md` e `USER.md`. Serve para regras, preferências e factos que devem acompanhar o utilizador. / Hermes' simple local memory, stored in `MEMORY.md` and `USER.md`. It holds rules, preferences and facts that should follow the user. | A IA guarda e consulta notas de texto curadas. É transparente: o utilizador pode ler, corrigir e fazer backup dos ficheiros. Não tenta guardar cada frase de cada conversa. / The AI saves and reads curated text notes. It is transparent: the user can read, correct and back up the files. It does not try to save every sentence from every chat. |
+| **Memória básica do Hermes / Built-in Hermes memory** | A memória local simples do Hermes, guardada em `MEMORY.md` e `USER.md`. Serve para regras, preferências e factos que devem acompanhar o utilizador. / Hermes' simple local memory, stored in `MEMORY.md` and `USER.md`. It holds rules, preferences and facts that should follow the user. | O Agente de IA guarda e consulta notas de texto curadas. É transparente: o utilizador pode ler, corrigir e fazer backup dos ficheiros. Não tenta guardar cada frase de cada conversa. / The AI agent saves and reads curated text notes. It is transparent: the user can read, correct and back up the files. It does not try to save every sentence from every chat. |
 | **Histórico de sessões / Session history** | As conversas e resultados de sessões anteriores. Ajuda a reencontrar o que foi dito, mas não é uma memória organizada de longo prazo. / Previous conversations and session results. It helps find what was said, but is not organised long-term memory. | O Hermes guarda transcrições e índices de pesquisa. Só recupera algo quando há uma pesquisa ou uma ferramenta que o consulte. / Hermes stores transcripts and search indexes. It retrieves something only when a search or tool queries it. |
 | **Provider externo de memória / External memory provider** | Um sistema adicional que melhora a recordação entre sessões, por exemplo com factos, pesquisa por significado ou relações entre informações. / An additional system that improves recall across sessions, for example through facts, semantic search or relationships between information. | O Hermes envia-lhe factos/contexto e o provider devolve informação relevante quando é preciso. **Só um provider externo pode ficar activo de cada vez.** / Hermes sends it facts/context and the provider returns relevant information when needed. **Only one external provider can be active at a time.** |
 | **OpenViking** | O provider externo que usamos como referência. Serve para guardar conhecimento estruturado e encontrá-lo por significado. / The external provider used as the reference setup. It stores structured knowledge and finds it by meaning. | Corre como serviço local e cria representações semânticas, chamadas embeddings, para relacionar perguntas com informação parecida, mesmo quando as palavras não são exactamente iguais. / It runs as a local service and creates semantic representations, called embeddings, to relate questions to similar information even when the wording differs. |
@@ -73,19 +73,19 @@
 ## Identidade e idioma / Identity and language
 
 - Nome ou nickname / Name or nickname:
-- Nome visível da IA / AI display name:
+- Nome visível do Agente de IA / AI agent display name:
 - Como o nome é pronunciado, se for relevante / How the name is pronounced, if relevant:
 - A personalidade parte de / Personality starts from:
-  - [ ] Base IA: calorosa, directa, curiosa e ponderada; pode discordar com honestidade. / AI base: warm, direct, curious and thoughtful; may disagree honestly.
+  - [ ] Base do Agente de IA: calorosa, directa, curiosa e ponderada; pode discordar com honestidade. / AI agent base: warm, direct, curious and thoughtful; may disagree honestly.
   - [ ] Uma base neutra e profissional. / A neutral, professional base.
   - [ ] Uma definição totalmente minha. / A fully custom definition.
-  - [ ] Já tenho um `SOUL.md`; a IA deve lê-lo, resumir diferenças e nunca o substituir sem a minha autorização. / I already have a `SOUL.md`; the AI must read it, summarise differences and never replace it without my permission.
-- Ficheiro de decisões da IA / AI identity decisions file:
+  - [ ] Já tenho um `SOUL.md`; o Agente de IA deve lê-lo, resumir diferenças e nunca o substituir sem a minha autorização. / I already have a `SOUL.md`; the AI agent must read it, summarise differences and never replace it without my permission.
+- Ficheiro de decisões do Agente de IA / AI agent identity decisions file:
   - [ ] Vou preencher `00-Preflight/AI_IDENTITY.template.md`. / I will fill in `00-Preflight/AI_IDENTITY.template.md`.
-  - [ ] Quero que a IA faça perguntas simples e o preencha comigo. / I want the AI to ask simple questions and fill it in with me.
+  - [ ] Quero que o Agente de IA faça perguntas simples e o preencha comigo. / I want the AI agent to ask simple questions and fill it in with me.
 
 - Fuso horário / Time zone:
-  - [ ] Não sei — a IA deve detectá-lo automaticamente no Windows e mostrar-me o resultado antes de o guardar. / I do not know — the AI should detect it automatically in Windows and show me the result before saving it.
+  - [ ] Não sei — o Agente de IA deve detectá-lo automaticamente no Windows e mostrar-me o resultado antes de o guardar. / I do not know — the AI agent should detect it automatically in Windows and show me the result before saving it.
   - [ ] Já sei qual é:
 - Nível técnico / Technical confidence:
   - [ ] Quero explicações simples e confirmação antes de mudanças importantes. / I want simple explanations and confirmation before important changes.
@@ -97,10 +97,10 @@
 > **Escolher UMA / Pick ONE.** As opções são mutuamente exclusivas: não assinalar “Já tenho” e “Ainda não tenho” ao mesmo tempo. Se escolheres a tradução na Escolha rápida no topo, deixa esta secção em branco. 
 > **Pick ONE.** These options are mutually exclusive: do not tick both. If you choose translation-only in the Quick choice at the top, leave this section blank.
 
-- [ ] **Já tenho Hermes e quero aplicar esta base ao que já uso.** A IA externa deve criar e verificar uma cópia completa da instalação antiga antes de construir/testar a nova. A instalação antiga só pode ser apagada depois de eu testar a nova e autorizar explicitamente. Antes de mudar qualquer configuração que já exista, deve comparar, mostrar a diferença e pedir a minha decisão. 
+- [ ] **Já tenho Hermes e quero aplicar esta base ao que já uso.** O Agente de IA externo deve criar e verificar uma cópia completa da instalação antiga antes de construir/testar a nova. A instalação antiga só pode ser apagada depois de eu testar a nova e autorizar explicitamente. Antes de mudar qualquer configuração que já exista, deve comparar, mostrar a diferença e pedir a minha decisão. 
   **I already have Hermes and want to apply this foundation to what I use.** The external AI must create and verify a complete copy of the old installation before building/testing the new one. The old installation may only be deleted after I test the new one and explicitly authorise it. Before changing any existing configuration, it must compare, show the difference and ask for my decision.
-- [ ] **Ainda não tenho Hermes e quero instalar de raiz com esta base.** A IA deve confirmar primeiro que não existe uma instalação activa antiga escondida. 
-  **I do not have Hermes yet and want a fresh installation with this foundation.** The AI must first confirm that no hidden old active installation exists.
+- [ ] **Ainda não tenho Hermes e quero instalar de raiz com esta base.** O Agente de IA deve confirmar primeiro que não existe uma instalação activa antiga escondida. 
+  **I do not have Hermes yet and want a fresh installation with this foundation.** The AI agent must first confirm that no hidden old active installation exists.
 
 > Ver procedimento completo em `01-Installer/MIGRATION_AND_ROLLBACK.md`.  
 > See the complete procedure in `01-Installer/MIGRATION_AND_ROLLBACK.md`.
@@ -113,7 +113,7 @@
 - Se já tenho Hermes, prefiro / If I already have Hermes, I prefer **uma / one**:
   - [ ] Construir o Hermes novo numa pasta separada e manter o antigo intacto. *(Recomendado)* / Build the new Hermes in a separate folder and keep the old one intact. *(Recommended)*
   - [ ] Trabalhar sobre uma cópia do Hermes antigo, mantendo o original preservado. / Work on a copy of the old Hermes while preserving the original.
-  - [ ] A IA avalia primeiro o espaço em disco e pergunta-me qual é melhor. / The AI first evaluates disk space and asks me which is best.
+  - [ ] O Agente de IA avalia primeiro o espaço em disco e pergunta-me qual é melhor. / The AI agent first evaluates disk space and asks me which is best.
 - Depois de eu aprovar o Hermes novo / After I approve the new Hermes, **uma / one**:
   - [ ] Manter a cópia antiga até eu mandar apagar. *(Recomendado)* / Keep the old copy until I tell it to delete it. *(Recommended)*
   - [ ] Lembrar-me daqui a ____ dias, sem apagar automaticamente. / Remind me after ____ days, without deleting automatically.
@@ -154,8 +154,8 @@ Tick what matters now. The rest can be added later.
 
 # 2. Máquina e armazenamento / Machine and storage
 
-> A IA deve confirmar estes dados com ferramentas do sistema antes de instalar software.  
-> The AI must confirm these details with system tools before installing software.
+> O Agente de IA deve confirmar estes dados com ferramentas do sistema antes de instalar software.  
+> The AI agent must confirm these details with system tools before installing software.
 
 | Campo / Field | Resposta / Answer |
 |---|---|
@@ -171,7 +171,7 @@ Tick what matters now. The rest can be added later.
 | Tem portátil? / Is this a laptop? | |
 | Ligação à internet estável? / Stable internet connection? | |
 
-## Pasta temporária da IA / AI temporary-work folder
+## Pasta temporária do Agente de IA / AI agent temporary-work folder
 
 > Esta pasta é para staging, testes, relatórios e outros ficheiros provisórios. Fica fora de `HERMES_HOME` e não deve ser a Temp do sistema, Desktop, Downloads ou uma pasta de projecto.  
 > This folder is for staging, tests, reports and other temporary files. It stays outside `HERMES_HOME` and must not be system Temp, Desktop, Downloads or a project folder.
@@ -179,10 +179,10 @@ Tick what matters now. The rest can be added later.
 - [ ] **Já tenho uma pasta:**
   - Caminho / Path:
 - [ ] **Perguntar-me onde a criar antes de criar qualquer pasta.** / Ask me where to create it before creating any folder.
-- [ ] **Usar a sugestão da IA, mas mostrar o caminho e pedir confirmação antes de criar.** / Use the AI's suggestion, but show the path and ask for confirmation before creating it.
+- [ ] **Usar a sugestão do Agente de IA, mas mostrar o caminho e pedir confirmação antes de criar.** / Use the AI agent's suggestion, but show the path and ask for confirmation before creating it.
 
-> Se nada estiver assinalado, a IA **tem de perguntar**; não cria uma pasta Temp por iniciativa própria.  
-> If nothing is ticked, the AI **must ask**; it does not create a Temp folder on its own initiative.
+> Se nada estiver assinalado, o Agente de IA **tem de perguntar**; não cria uma pasta Temp por iniciativa própria.  
+> If nothing is ticked, the AI agent **must ask**; it does not create a Temp folder on its own initiative.
 
 ## Limites e preferências de instalação / Installation limits and preferences
 
@@ -198,8 +198,8 @@ Tick what matters now. The rest can be added later.
 
 - [ ] Não actualizar Hermes, skills ou plugins automaticamente; avisar primeiro. *(Recomendado)*  
   Do not update Hermes, skills or plugins automatically; notify me first. *(Recommended)*
-- [ ] A IA pode verificar actualizações, mas pede autorização antes de instalar qualquer uma.  
-  The AI may check for updates, but asks for permission before installing any of them.
+- [ ] O Agente de IA pode verificar actualizações, mas pede autorização antes de instalar qualquer uma.  
+  The AI agent may check for updates, but asks for permission before installing any of them.
 - [ ] Decidir mais tarde. / Decide later.
 
 ---
@@ -243,8 +243,8 @@ Tick what matters now. The rest can be added later.
 
 ### Outros providers opcionais / Other optional providers
 
-> Os sistemas abaixo **não fazem parte da instalação de referência**, mas podem ser instalados se o utilizador tiver uma razão concreta para os escolher. A IA deve explicar a diferença, verificar requisitos e pedir confirmação antes de instalar ou activar qualquer um.  
-> The systems below are **not part of the reference setup**, but may be installed if the user has a concrete reason to choose one. The AI must explain the difference, verify requirements and ask for confirmation before installing or activating any of them.
+> Os sistemas abaixo **não fazem parte da instalação de referência**, mas podem ser instalados se o utilizador tiver uma razão concreta para os escolher. O Agente de IA deve explicar a diferença, verificar requisitos e pedir confirmação antes de instalar ou activar qualquer um.  
+> The systems below are **not part of the reference setup**, but may be installed if the user has a concrete reason to choose one. The AI agent must explain the difference, verify requirements and ask for confirmation before installing or activating any of them.
 
 | Provider | Quando faz sentido / When it makes sense | Atenções / Limitations |
 |---|---|---|
@@ -295,7 +295,7 @@ Tick what matters now. The rest can be added later.
 
 ## Como os registar no Hermes / How to register them with Hermes
 
-1. A IA de instalação identifica os agentes realmente instalados no PC e preenche `AGENTS_INVENTORY.md` a partir do template do kit.  
+1. O Agente de IA de instalação identifica os agentes realmente instalados no PC e preenche `AGENTS_INVENTORY.md` a partir do template do kit.  
    The setup AI identifies agents actually installed on the PC and fills in `AGENTS_INVENTORY.md` from the kit template.
 
 2. O inventário é a fonte de verdade. O Hermes pode guardar uma **nota curta e segura** na memória sobre os agentes disponíveis, mas não deve copiar tokens, sessões, bases de dados ou configurações privadas de outro agente.  
@@ -309,7 +309,7 @@ Tick what matters now. The rest can be added later.
 
 ## Agentes existentes / Existing agents
 
-- [ ] Ainda não sei; a IA deve inventariar o PC primeiro. / I do not know yet; the AI should inventory the PC first.
+- [ ] Ainda não sei; o Agente de IA deve inventariar o PC primeiro. / I do not know yet; the AI agent should inventory the PC first.
 - [ ] Quero adicionar manualmente os agentes que já uso. / I want to add the agents I already use manually.
 
 | Nome do agente / Agent name | Tipo e objectivo / Type and purpose | Está instalado? / Installed? | Como o Hermes deve lidar com ele / How Hermes should handle it |
@@ -342,14 +342,14 @@ Tick what matters now. The rest can be added later.
 
 ### Camadas de segurança opcionais / Optional security layers
 
-> Ver `04-Security/OPTIONAL_SECURITY_LAYERS.md` antes de assinalar. Nada é obrigatório e nenhum repo vem dentro do kit: a IA verifica, descarrega e instala só depois da aprovação.  
-> See `04-Security/OPTIONAL_SECURITY_LAYERS.md` before ticking. Nothing is mandatory and no repo ships inside the kit: the AI verifies, downloads and installs only after approval.
+> Ver `04-Security/OPTIONAL_SECURITY_LAYERS.md` antes de assinalar. Nada é obrigatório e nenhum repo vem dentro do kit: o Agente de IA verifica, descarrega e instala só depois da aprovação.  
+> See `04-Security/OPTIONAL_SECURITY_LAYERS.md` before ticking. Nothing is mandatory and no repo ships inside the kit: the AI agent verifies, downloads and installs only after approval.
 
 - [ ] **Nenhuma camada nesta fase.** / No security layer at this stage.
 - [ ] **RepoScanner** — analisar repos antes de clonar/instalar. / Scan repos before cloning or installing.
 - [ ] **Quicksand** — correr código novo numa VM Linux descartável antes do sistema real. / Run new code in a disposable Linux VM before the real system.
 - [ ] **Ambas / Both** — fluxo `RepoScanner → autorização → Quicksand → sistema real`.
-- [ ] Quero que a IA me mostre o catálogo de ferramentas e escolha comigo. / Show me the tool catalog and choose together.
+- [ ] Quero que o Agente de IA me mostre o catálogo de ferramentas e escolha comigo. / Show me the tool catalog and choose together.
 
 ### Estrelas no GitHub / GitHub stars
 
@@ -365,8 +365,8 @@ Tick what matters now. The rest can be added later.
 
 # 5. Skills, MCPs e integrações / Skills, MCPs and integrations
 
-> Não instalar tudo por defeito. Primeiro escolher um **nível de instalação**; depois a IA mostra as skills compatíveis desse nível para a pessoa confirmar ou retirar.  
-> Do not install everything by default. First choose an **installation level**; the AI then shows compatible skills from that level for the person to confirm or remove.
+> Não instalar tudo por defeito. Primeiro escolher um **nível de instalação**; depois o Agente de IA mostra as skills compatíveis desse nível para a pessoa confirmar ou retirar.  
+> Do not install everything by default. First choose an **installation level**; the AI agent then shows compatible skills from that level for the person to confirm or remove.
 
 ## Nível de instalação de skills / Skill installation level
 
@@ -385,9 +385,9 @@ Tick what matters now. The rest can be added later.
 
 ## Skills que quero poder adicionar / Skills I may want to add
 
-> **O que é uma skill / What a skill is:** são instruções especializadas para a IA trabalhar melhor numa área. Não são necessariamente programas instalados. Uma skill pode ensinar a lidar com PDFs, GitHub, Excel, vídeo ou investigação. Algumas precisam de ferramentas extra; outras são só instruções.  
-> **Assinala áreas de interesse — não estás ainda a instalar nada.** A IA mostra depois as skills disponíveis, o que fazem e se precisam de programas, contas, modelos ou espaço adicional.  
-> **Tick areas of interest — you are not installing anything yet.** The AI then shows the available skills, what they do and whether they need programs, accounts, models or extra disk space.
+> **O que é uma skill / What a skill is:** são instruções especializadas para o Agente de IA trabalhar melhor numa área. Não são necessariamente programas instalados. Uma skill pode ensinar a lidar com PDFs, GitHub, Excel, vídeo ou investigação. Algumas precisam de ferramentas extra; outras são só instruções.  
+> **Assinala áreas de interesse — não estás ainda a instalar nada.** O Agente de IA mostra depois as skills disponíveis, o que fazem e se precisam de programas, contas, modelos ou espaço adicional.  
+> **Tick areas of interest — you are not installing anything yet.** The AI agent then shows the available skills, what they do and whether they need programs, accounts, models or extra disk space.
 
 ### Uso diário / Everyday use
 - [ ] Ficheiros e pastas / Files and folders
@@ -443,15 +443,15 @@ Tick what matters now. The rest can be added later.
 - [ ] Email
 - [ ] Outro / Other:
 
-> A IA só deve configurar um canal remoto depois de explicar: que credencial é necessária, quem pode falar com o bot, que permissões terá e como desligá-lo.  
-> The AI must only configure a remote channel after explaining: which credential is needed, who can talk to the bot, which permissions it will have and how to disable it.
+> O Agente de IA só deve configurar um canal remoto depois de explicar: que credencial é necessária, quem pode falar com o bot, que permissões terá e como desligá-lo.  
+> The AI agent must only configure a remote channel after explaining: which credential is needed, who can talk to the bot, which permissions it will have and how to disable it.
 
 ---
 
 # 6. Regras de trabalho / Working rules
 
-Estas regras são a base do kit e aplicam-se à IA que estiver a configurar ou a usar o Hermes.  
-These rules are the foundation of the kit and apply to the AI configuring or using Hermes.
+Estas regras são a base do kit e aplicam-se ao Agente de IA que estiver a configurar ou a usar o Hermes.  
+These rules are the foundation of the kit and apply to the AI agent configuring or using Hermes.
 
 1. **Investigar antes de alterar.** Confirmar a causa e os requisitos antes de mudar ficheiros, reinstalar ferramentas ou alterar definições.  
    **Investigate before changing.** Confirm the cause and prerequisites before changing files, reinstalling tools or altering settings.
@@ -492,8 +492,8 @@ These rules are the foundation of the kit and apply to the AI configuring or usi
 13. **Dados Hermes num sítio controlado.** Usar o caminho-base escolhido no perfil como casa do Hermes (`HERMES_HOME`) e manter lá, sempre que a aplicação permitir, configuração, skills, plugins, memórias, sessões, logs, cache e perfil de utilizador do Desktop. Não espalhar dados por `AppData`, `ProgramData`, disco do sistema ou pastas antigas por omissão.  
     **Keep Hermes data in a controlled location.** Use the base path chosen in the profile as Hermes' home (`HERMES_HOME`) and keep configuration, skills, plugins, memory, sessions, logs, cache and the Desktop user profile there whenever the application permits. Do not scatter data through `AppData`, `ProgramData`, the system drive or old folders by default.
 
-14. **Excepções de AppData têm de ser visíveis.** Se uma aplicação obrigar a usar `AppData`, `LocalAppData`, `Roaming`, `ProgramData` ou outra localização externa, a IA deve explicar o motivo, registar o caminho em `INSTALL_STATE.md` e perguntar antes de aceitar essa excepção. Nunca criar uma cópia escondida só para “funcionar”.  
-    **AppData exceptions must be visible.** If an application requires `AppData`, `LocalAppData`, `Roaming`, `ProgramData` or another external location, the AI must explain why, record the path in `INSTALL_STATE.md` and ask before accepting that exception. Never create a hidden copy merely to “make it work.”
+14. **Excepções de AppData têm de ser visíveis.** Se uma aplicação obrigar a usar `AppData`, `LocalAppData`, `Roaming`, `ProgramData` ou outra localização externa, o Agente de IA deve explicar o motivo, registar o caminho em `INSTALL_STATE.md` e perguntar antes de aceitar essa excepção. Nunca criar uma cópia escondida só para “funcionar”.  
+    **AppData exceptions must be visible.** If an application requires `AppData`, `LocalAppData`, `Roaming`, `ProgramData` or another external location, the AI agent must explain why, record the path in `INSTALL_STATE.md` and ask before accepting that exception. Never create a hidden copy merely to “make it work.”
 
 15. **Descobrir antes de mover ou limpar.** Antes de alterar caminhos, confirmar a configuração activa, variáveis de ambiente, processos Desktop/gateway, atalhos, autostart e tarefas agendadas. Não apagar raízes antigas ou resíduos de `AppData` até provar que nenhum processo ou atalho ainda os usa.  
     **Discover before moving or cleaning.** Before changing paths, confirm the active configuration, environment variables, Desktop/gateway processes, shortcuts, autostart and scheduled tasks. Do not delete old roots or `AppData` residues until you prove that no process or shortcut still uses them.
@@ -510,8 +510,8 @@ These rules are the foundation of the kit and apply to the AI configuring or usi
 19. **O instalador não é contexto do Hermes-alvo.** Manter o kit, `EXTERNAL_INSTALLER_ONLY.md` e scripts de instalação fora de `HERMES_HOME` e fora de workspaces do Hermes. O Hermes-alvo não pode receber instruções para continuar a instalação depois de fechar, nem deixar cron, tarefas ou processos de fundo a fazê-lo.  
     **The installer is not target-Hermes context.** Keep the kit, `EXTERNAL_INSTALLER_ONLY.md` and installation scripts outside `HERMES_HOME` and outside Hermes workspaces. The target Hermes may not receive instructions to continue installation after closing, nor leave cron jobs, tasks or background processes to do so.
 
-20. **Trabalho temporário fica na pasta Temp escolhida.** A IA usa a pasta temporária definida no perfil para staging, downloads a inspeccionar, repos extraídos para revisão, relatórios de scan, scripts descartáveis, dados/ficheiros de teste, capturas de erro, conversões intermédias e comparações. Não usa o Desktop, Downloads, a Temp do sistema, `HERMES_HOME` ou pastas de projectos como despejo temporário.  
-    **Temporary work stays in the chosen Temp folder.** The AI uses the temporary-work folder defined in the profile for staging, downloads awaiting inspection, extracted repositories for review, scan reports, disposable scripts, test data/files, error captures, intermediate conversions and comparisons. It does not use the Desktop, Downloads, system Temp, `HERMES_HOME` or project folders as a temporary dumping ground.
+20. **Trabalho temporário fica na pasta Temp escolhida.** O Agente de IA usa a pasta temporária definida no perfil para staging, downloads a inspeccionar, repos extraídos para revisão, relatórios de scan, scripts descartáveis, dados/ficheiros de teste, capturas de erro, conversões intermédias e comparações. Não usa o Desktop, Downloads, a Temp do sistema, `HERMES_HOME` ou pastas de projectos como despejo temporário.  
+    **Temporary work stays in the chosen Temp folder.** The AI agent uses the temporary-work folder defined in the profile for staging, downloads awaiting inspection, extracted repositories for review, scan reports, disposable scripts, test data/files, error captures, intermediate conversions and comparisons. It does not use the Desktop, Downloads, system Temp, `HERMES_HOME` or project folders as a temporary dumping ground.
 
 21. **Temp não é arquivo nem lixo automático.** Não guardar na pasta Temp segredos, cópias de reversão, configurações activas, memórias ou entregáveis finais. Organizar cada tarefa numa subpasta com nome claro e não apagar nada automaticamente: aplicar a regra de confirmação antes de limpar.  
     **Temp is neither archive nor automatic trash.** Do not keep secrets, rollback copies, active configuration, memory or final deliverables in Temp. Organise each task in a clearly named subfolder and never delete anything automatically: apply the confirmation-before-cleanup rule.
@@ -521,12 +521,12 @@ These rules are the foundation of the kit and apply to the AI configuring or usi
 
 # 7. Confirmação antes de começar / Confirmation before starting
 
-## Até onde a IA pode avançar nesta primeira sessão / How far the AI may go in this first session
+## Até onde o Agente de IA pode avançar nesta primeira sessão / How far the AI agent may go in this first session
 
 > **“A fase inicial definida acima” quer dizer exactamente a opção assinalada nesta lista.**  
-> Não é uma autorização para instalar tudo o que existe no kit. Quando a fase escolhida acabar, a IA pára, mostra o que fez e pede nova autorização para continuar.  
+> Não é uma autorização para instalar tudo o que existe no kit. Quando a fase escolhida acabar, o Agente de IA pára, mostra o que fez e pede nova autorização para continuar.  
 > **“The initial phase selected above” means exactly the option ticked in this list.**  
-> It is not permission to install everything in the kit. When the selected phase ends, the AI stops, shows what it did and asks for new authorisation before continuing.
+> It is not permission to install everything in the kit. When the selected phase ends, the AI agent stops, shows what it did and asks for new authorisation before continuing.
 
 - [ ] **Só Fase 00 — Preflight:** verificar o PC, preencher este perfil e os inventários, criar backups/planos necessários. **Não instalar nem alterar a configuração activa do Hermes.**  
   **Phase 00 only — Preflight:** inspect the PC, fill in this profile and inventories, create required backups/plans. **Do not install or change the active Hermes configuration.**
@@ -539,18 +539,18 @@ These rules are the foundation of the kit and apply to the AI configuring or usi
 
 - [ ] **Outra fase ou limite personalizado:**
   - Posso avançar até / May proceed up to:
-  - O que a IA não pode fazer nesta sessão / What the AI must not do in this session:
+  - O que o Agente de IA não pode fazer nesta sessão / What the AI agent must not do in this session:
 
-> Se nada estiver assinalado, a IA assume apenas a **Fase 00 — Preflight**, sem alterações ao sistema.  
-> If nothing is ticked, the AI assumes **Phase 00 — Preflight** only, with no system changes.
+> Se nada estiver assinalado, o Agente de IA assume apenas a **Fase 00 — Preflight**, sem alterações ao sistema.  
+> If nothing is ticked, the AI agent assumes **Phase 00 — Preflight** only, with no system changes.
 
 ## Declaração / Declaration
 
 - [ ] Li e compreendi este perfil. / I read and understood this profile.
-- [ ] Aceito que a IA confirme os dados técnicos no PC antes de instalar. / I accept that the AI will confirm technical details on the PC before installing.
+- [ ] Aceito que o Agente de IA confirme os dados técnicos no PC antes de instalar. / I accept that the AI agent will confirm technical details on the PC before installing.
 - [ ] Sei que credenciais e dados privados não entram neste ficheiro. / I understand that credentials and private data do not belong in this file.
-- [ ] **Autorizo apenas a fase que assinalei imediatamente acima.** Para passar à fase seguinte, a IA tem de me pedir autorização outra vez.  
-  **I authorise only the phase I ticked immediately above.** To proceed to the next phase, the AI must ask me again.
+- [ ] **Autorizo apenas a fase que assinalei imediatamente acima.** Para passar à fase seguinte, o Agente de IA tem de me pedir autorização outra vez.  
+  **I authorise only the phase I ticked immediately above.** To proceed to the next phase, the AI agent must ask me again.
 
 **Data / Date:**
 

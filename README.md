@@ -6,7 +6,7 @@ Um kit para configurar ou atualizar o Hermes de outra pessoa sem copiar uma inst
 
 Por enquanto chamamos-lhe **“update ao Hermes”**. O nome vale para a operação de configurar/atualizar uma instalação com esta base; não é o nome de um produto nem uma promessa de tradução oficial.
 
-O kit não instala nada por conta própria. Dá instruções, critérios e modelos para a IA da pessoa seguir. As skills e as ferramentas de segurança **não vêm empacotadas**: são descarregadas da origem verificada, revistas e instaladas só após aprovação.
+O kit não instala nada por conta própria. Dá instruções, critérios e modelos para o Agente de IA da pessoa seguir. As skills e as ferramentas de segurança **não vêm empacotadas**: são descarregadas da origem verificada, revistas e instaladas só após aprovação.
 
 ## EN — What it is
 
@@ -15,6 +15,42 @@ A kit for setting up or updating someone else's Hermes without copying a persona
 For now we call it the **"Hermes update"**. That name describes the operation of setting up or updating an installation with this foundation; it is not a product name and is not a claim of official translation.
 
 The kit installs nothing on its own. It provides instructions, criteria and templates for the person's AI to follow. Skills and security tools **are not packaged inside it**: they are downloaded from a verified source, reviewed and installed only after approval.
+
+---
+
+## PT — Editor de ficheiros (desktop)
+
+`MachineProfileEditor.exe` fica na raiz do kit. É uma janela PyWebView, sem browser, e edita os ficheiros do kit sem copiar dados pessoais.
+
+- **Barra lateral com ícones:** 8 ficheiros — perfil da máquina, **SOUL.md (identidade final)**, **definição do Agente de IA (questionário de decisão)**, agentes externos, catálogo de skills, decisões, estado da instalação e este guia. O questionário produz o SOUL; não são duas identidades concorrentes.
+- **Opções e campos:** checkboxes, campos de texto e botões de escolha simples (Formal / Neutro / Directo, Curta / Equilibrada / Detalhada, etc.). Os placeholders `[IDIOMA]` e `[NÍVEL]` foram substituídos por escolhas.
+- **Limites de selecção:** grupos de escolha única (personalidade, idioma, formalidade, suíte anterior, etc.) aceitam **uma só** opção e desmarcam a anterior. Grupos de múltipla escolha aceitam até **6**; mais do que isso exige desmarcar uma antes.
+- **Editor de código:** no SOUL abre por omissão um editor estilo Notepad++, com numeração de linhas, cores e monoespaçada. O texto do ficheiro **não é traduzido** pelo idioma da app.
+- **Temas:** toggle escuro/claro para a app e mini-toggle escuro/claro só para o editor.
+- **Botão Info:** nome, versão, responsável, email, GitHub e nick; mostra também as **suítes anteriormente detetadas/registadas**. Os dados são lidos de `app_info.json` ao lado do executável — editar lá se o email ou nick mudarem.
+- **Deteção de suítes:** lê `Data/suites.json`, a variável `HERMES_HOME`, a pasta `%USERPROFILE%\.hermes` e o campo `HERMES_HOME` de `INSTALL_STATE.md`. Assim, uma instalação futura sabe qual suíte existia. O botão «Registar esta instalação» grava um novo registo.
+- **Idioma:** arranca em PT; botão EN/PT na janela. Opções por linha de comando: `MPE_LANG`, `MPE_FILE`, `MPE_APP_THEME`, `MPE_ED_THEME`.
+- **API local:** `127.0.0.1:4188` com `/api/health`, `/api/files`, `/api/profile`, `/api/info`, `/api/suites`, `/api/toggle`, `/api/field`, `/api/raw`, `/api/suites/register` e `/api/save`. Cada gravação cria um `.bak`.
+
+### Capturas / Screenshots
+
+![Editor — tema escuro / dark theme](screenshots/main-dark-en.png)
+
+![Editor — tema claro / light theme](screenshots/main-light-en.png)
+
+## EN — File editor (desktop)
+
+`MachineProfileEditor.exe` sits at the kit root. It is a PyWebView window, no browser, and edits kit files without copying personal data.
+
+- **Sidebar with icons:** 8 files — machine profile, **SOUL.md (final identity)**, **AI agent definition (decision worksheet)**, external agents, skill catalog, decisions, installation state and this guide. The worksheet feeds the SOUL; they are not competing identities.
+- **Options and fields:** checkboxes, text fields and simple choice buttons (Formal / Neutral / Direct, Short / Balanced / Detailed, etc.). `[IDIOMA]` and `[NÍVEL]` placeholders were replaced by choices.
+- **Selection limits:** single-choice groups (personality, language, formality, previous suite, etc.) accept **one** option and clear the previous one. Multi-select groups accept up to **6**; untick one before adding a seventh.
+- **Code editor:** SOUL opens by default in a Notepad++-style editor with line numbers, colors and monospace text. The file text is **not translated** by the app language.
+- **Themes:** dark/light toggle for the app and a separate mini-toggle for the editor.
+- **Info button:** name, version, owner, email, GitHub and nick; also lists **previously detected/registered suites**. Values come from `app_info.json` next to the executable — edit it there if the email or nick changes.
+- **Suite detection:** reads `Data/suites.json`, the `HERMES_HOME` variable, `%USERPROFILE%\.hermes` and the `HERMES_HOME` field in `INSTALL_STATE.md`. A later install can therefore tell which suite existed. "Register this installation" writes a new record.
+- **Language:** starts in PT; EN/PT button in the window. Environment switches: `MPE_LANG`, `MPE_FILE`, `MPE_APP_THEME`, `MPE_ED_THEME`.
+- **Local API:** `127.0.0.1:4188` with `/api/health`, `/api/files`, `/api/profile`, `/api/info`, `/api/suites`, `/api/toggle`, `/api/field`, `/api/raw`, `/api/suites/register` and `/api/save`. Every save creates a `.bak`.
 
 ---
 
@@ -47,7 +83,7 @@ The kit installs nothing on its own. It provides instructions, criteria and temp
 | Pasta / Ficheiro | Para que serve |
 |---|---|
 | `START_HERE.md` | Ordem de utilização e regra curta. |
-| `00-Preflight/` | Perfil, inventário de agentes, identidade da IA, modelo de `SOUL.md`. |
+| `00-Preflight/` | Perfil, inventário de agentes, identidade do Agente de IA, modelo de `SOUL.md`. |
 | `01-Installer/` | Modo externo, fronteira com o Hermes-alvo, migração/reversão, guard de auto-instalação. |
 | `02-Skills/` | Níveis 0–5, inventário de referência e catálogo a preencher. |
 | `03-Translation-Only/` | Guia rápido da tradução PT-PT e o `pt.desktop.yaml` com 5.700 chaves. |

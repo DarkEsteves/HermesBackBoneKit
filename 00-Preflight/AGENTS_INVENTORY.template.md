@@ -12,14 +12,14 @@
 
 ## Como o Hermes deve usar este registo / How Hermes should use this inventory
 
-1. A IA de instalação confirma primeiro se cada agente existe mesmo no PC. Não assume que um programa está instalado apenas porque foi mencionado pelo utilizador.  
+1. O Agente de IA de instalação confirma primeiro se cada agente existe mesmo no PC. Não assume que um programa está instalado apenas porque foi mencionado pelo utilizador.  
    The setup AI first confirms that each agent really exists on the PC. It does not assume a program is installed merely because the user mentioned it.
 
-2. Depois de o utilizador aprovar a lista, a IA acrescenta uma versão curta e sem segredos à secção `## Agentes locais disponíveis` do `MEMORY.md`. Isto dá contexto ao Hermes sem transformar a memória numa cópia de configurações privadas.  
-   After the user approves the list, the AI adds a short, secret-free version to the `## Agentes locais disponíveis` section of `MEMORY.md`. This gives Hermes context without turning memory into a copy of private configuration.
+2. Depois de o utilizador aprovar a lista, o Agente de IA acrescenta uma versão curta e sem segredos à secção `## Agentes locais disponíveis` do `MEMORY.md`. Isto dá contexto ao Hermes sem transformar a memória numa cópia de configurações privadas.  
+   After the user approves the list, the AI agent adds a short, secret-free version to the `## Agentes locais disponíveis` section of `MEMORY.md`. This gives Hermes context without turning memory into a copy of private configuration.
 
-3. Se existir um provider externo de memória activo, a IA pode guardar os mesmos factos curtos nesse provider, mas apenas depois de confirmar que o utilizador quer essa persistência.  
-   If an external memory provider is active, the AI may store the same short facts in that provider, but only after confirming the user wants that persistence.
+3. Se existir um provider externo de memória activo, o Agente de IA pode guardar os mesmos factos curtos nesse provider, mas apenas depois de confirmar que o utilizador quer essa persistência.  
+   If an external memory provider is active, the AI agent may store the same short facts in that provider, but only after confirming the user wants that persistence.
 
 4. Registar um agente não cria uma integração nem permite que o Hermes o controle. Para isso, é preciso uma decisão separada: inventário apenas, skill, MCP, CLI revista ou perfil Hermes separado.  
    Registering an agent does not create an integration or let Hermes control it. That needs a separate decision: inventory only, skill, MCP, reviewed CLI or a separate Hermes profile.
