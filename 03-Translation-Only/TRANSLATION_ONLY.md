@@ -6,7 +6,7 @@ This option **installs no** skills, MCPs, plugins, extra memory, guard or automa
 
 > **It is temporary:** this overlay exists until PT-PT becomes official in the app. When that happens, use Hermes' official translation and stop using this file.
 >
-> **Exclusive option:** if this guide was selected in the profile, **ignore every other option in the kit** — profiles, inventories, skill levels, phases 00–07, external agents and `EXTERNAL_INSTALLER_ONLY.md`. Nothing else needs filling in and the final declaration does not need signing.
+> **Exclusive option:** if this guide was selected in the profile, **ignore every other option in the kit** — profile, identity, skill selection and installation phases. Nothing else needs filling in.
 
 ## Before you start
 
@@ -64,4 +64,4 @@ If some text stays in English, those are keys not yet translated in that Hermes 
 
 - This only replaces Desktop interface text. It does not translate model answers or skill content.
 - It is not a core/TUI translation; those layers have their own files.
-- It is not a security bypass: if you already installed `hermes-self-update-guard`, ask the external agent to do these steps instead of asking Hermes itself.
+- It is not a security bypass: if you already installed `hermes-self-update-guard`, use the independent installation process for these steps instead of asking Hermes itself.

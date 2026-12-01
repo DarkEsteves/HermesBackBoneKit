@@ -7,6 +7,7 @@ import ctypes
 import json
 import os
 import re
+import secrets
 import sys
 import threading
 import time
@@ -27,7 +28,8 @@ INI_PATH = APP_DIR / "HermesBackBoneKitEditor.ini"
 LOG_DIR = APP_DIR / "Data" / "Logs"
 PORT = 4188
 TITLE = "HermesBackBoneKit Editor"
-APP_VERSION = "1.1.1"
+APP_VERSION = "1.2.0"
+API_TOKEN = secrets.token_urlsafe(24)
 APP_INFO = {
     "name": "HermesBackBoneKit Editor",
     "version": APP_VERSION,
@@ -54,17 +56,12 @@ def load_info() -> dict[str, Any]:
     return result
 
 
-SUITES_PATH = APP_DIR / "Data" / "suites.json"
 
-FILES: dict[str, tuple[str, str, str, str, str]] = {
+FILES: dict[str, tuple[str, str, str, str]] = {
     "machine": ("00-Preflight/MACHINE_PROFILE.template.md", "Perfil da máquina", "Machine profile", "file"),
     "soul": ("00-Preflight/SOUL.reference-inspired.template.md", "SOUL.md (final)", "SOUL.md (final)", "spark"),
-    "identity": ("00-Preflight/AI_IDENTITY.template.md", "Definição do Agente de IA", "AI agent definition", "user"),
-    "agents": ("00-Preflight/AGENTS_INVENTORY.template.md", "Agentes externos", "External agents", "users"),
-    "skills": ("02-Skills/SKILL_CATALOG.template.md", "Catálogo de skills", "Skill catalog", "grid"),
-    "decisions": ("DECISIONS.md", "Decisões", "Decisions", "check"),
-    "state": ("INSTALL_STATE.md", "Estado da instalação", "Installation state", "activity"),
-    "readme": ("README.md", "Guia do kit", "Kit guide", "book"),
+    "rules": ("00-Preflight/WORKING_RULES.md", "Regras de trabalho", "Working rules", "text"),
+    "identity": ("00-Preflight/AI_IDENTITY.template.md", "Identidade", "Identity", "user"),
 }
 
 CHOICE_OVERRIDES: dict[str, tuple[str, ...]] = {
@@ -74,19 +71,8 @@ CHOICE_OVERRIDES: dict[str, tuple[str, ...]] = {
     "emojis": ("Nunca / Never", "Com moderação / In moderation", "Sempre / Always"),
 }
 
-EXCLUSIVE_HINTS: tuple[str, ...] = (
-    "escolha rápida", "quick choice", "situação inicial", "starting situation",
-    "personalidade", "personality", "formalidade", "formality", "respostas", "answers",
-    "emojis", "quando discorda", "when it disagrees", "resultado desejado", "desired soul",
-    "nível", "level", "fuso horário", "time zone", "idioma", "language",
-    "pasta temporária", "temporary-work folder", "camadas de segurança", "security layers",
-    "estrelas", "stars", "prefiro", "prefer", "aprovar", "approve",
-    "avançar", "proceed", "decisões da ia", "identity decisions file",
-)
-
-MAX_PER_GROUP = 6
-
 CHECK_RE = re.compile(r"^(\s*)- \[([ xX])\]\s?(.*)$")
+SELECTION_RE = re.compile(r"^\s*<!--\s*selection:\s*(one|many)\s*-->\s*$", re.I)
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
 FIELD_RE = re.compile(r"^(\s*)-\s+([^:\[\]|]+):\s*(.*)$")
 
@@ -140,6 +126,7 @@ def load_file(key: str, fresh: bool = False) -> dict[str, Any]:
     current = {"title": "General", "icon": "file", "items": [], "start": 0, "end": 0}
     sections.append(current)
     group = "General"
+    selection = "many"
 
     for i, line in enumerate(lines):
         heading = HEADING_RE.match(line)
@@ -147,15 +134,20 @@ def load_file(key: str, fresh: bool = False) -> dict[str, Any]:
             current = {"title": heading.group(2).strip(), "icon": "section", "items": [], "start": i, "end": i}
             sections.append(current)
             group = current["title"]
+            selection = "many"
+            continue
+
+        marker = SELECTION_RE.match(line)
+        if marker:
+            selection = marker.group(1).lower()
             continue
 
         check = CHECK_RE.match(line)
         if check:
             indent, mark, label = check.groups()
             label = re.sub(r"[`*]", "", label.strip())
-            exclusive = any(h in group.lower() for h in EXCLUSIVE_HINTS)
             options.append({"idx": i, "label": label, "checked": mark.lower() == "x",
-                            "group": group, "exclusive": exclusive})
+                            "group": group, "selection": selection})
             current["items"].append({"kind": "check", "idx": i})
             current["end"] = i
             continue
@@ -198,7 +190,7 @@ def payload() -> dict[str, Any]:
             continue
         view = dict(section)
         view["exclusive"] = any(
-            option_map.get(item["idx"], {}).get("exclusive", False)
+            option_map.get(item["idx"], {}).get("selection") == "one"
             for item in section["items"] if item["kind"] == "check"
         )
         sections.append(view)
@@ -231,7 +223,8 @@ def set_check(idx: int, checked: bool) -> dict[str, Any]:
         item["checked"] = checked
 
     quick = next(
-        (o for o in STATE["options"] if "tradução pt-pt" in o["label"].lower() or "translation only" in o["label"].lower()),
+        (o for o in STATE["options"] if "só tradução pt-pt" in o["label"].lower()
+         or "pt-pt translation only" in o["label"].lower()),
         None,
     )
     if quick:
@@ -250,7 +243,7 @@ def set_check(idx: int, checked: bool) -> dict[str, Any]:
                 lines[quick["idx"]] = f"{qi}- [ ] {ql}"
             quick["checked"] = False
 
-    if checked and item and item.get("exclusive"):
+    if checked and item and item.get("selection") == "one":
         for other in STATE["options"]:
             if other["idx"] != idx and other["checked"] and other.get("group") == item.get("group"):
                 om = CHECK_RE.match(lines[other["idx"]])
@@ -258,13 +251,6 @@ def set_check(idx: int, checked: bool) -> dict[str, Any]:
                     oi, _om, ol = om.groups()
                     lines[other["idx"]] = f"{oi}- [ ] {ol}"
                 other["checked"] = False
-    elif checked and item:
-        same_group = [o for o in STATE["options"] if o["idx"] != idx and o["checked"]
-                      and o.get("group") == item.get("group")]
-        if len(same_group) >= MAX_PER_GROUP:
-            lines[idx] = f"{re.match(r'^(\s*)', lines[idx]).group(1)}- [ ] {label}"
-            item["checked"] = False
-            raise ValueError(f"Group limit reached ({MAX_PER_GROUP}). Untick another option first.")
 
     STATE["dirty"] = True
     return {"ok": True, "idx": idx, "checked": checked}
@@ -292,10 +278,12 @@ def set_raw(text: str) -> dict[str, Any]:
 
 def save_file(target: str | None = None) -> dict[str, Any]:
     key = target if target in FILES else STATE["key"]
+    if key != STATE["key"]:
+        raise ValueError("The selected document changed; reopen it before saving.")
     path = file_path(key)
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
-        path.with_suffix(path.suffix + ".bak").write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+        path.with_suffix(path.suffix + ".bak").write_bytes(path.read_bytes())
     path.write_text("\n".join(STATE["lines"]) + "\n", encoding="utf-8")
     STATE["dirty"] = False
     _log("info", f"guardado {path}")
@@ -304,15 +292,12 @@ def save_file(target: str | None = None) -> dict[str, Any]:
 
 def warnings() -> list[str]:
     result: list[str] = []
-    checked = [o for o in STATE["options"] if o["checked"]]
-    labels = [o["label"].lower() for o in checked]
-    quick = any("só tradução pt-pt" in x or "translation only" in x for x in labels)
-    have = any("já tenho hermes" in x or "i already have hermes" in x for x in labels)
-    fresh = any("ainda não tenho hermes" in x or "i do not have hermes" in x for x in labels)
-    if quick and len(checked) > 1:
-        result.append("Quick translation is exclusive: untick every other option.")
-    if have and fresh:
-        result.append("Pick only one starting situation: existing Hermes or fresh install.")
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for option in STATE["options"]:
+        groups.setdefault(option["group"], []).append(option)
+    for group, options in groups.items():
+        if options and options[0].get("selection") == "one" and sum(o["checked"] for o in options) > 1:
+            result.append(f"Only one option may be selected in: {group}")
     return result
 
 
@@ -323,67 +308,14 @@ def file_list() -> list[dict[str, Any]]:
     return out
 
 
-def _load_suite_records() -> list[dict[str, Any]]:
-    try:
-        if SUITES_PATH.exists():
-            data = json.loads(SUITES_PATH.read_text(encoding="utf-8"))
-            if isinstance(data, list):
-                return [x for x in data if isinstance(x, dict)]
-    except Exception:
-        pass
-    return []
-
-
-def detect_suites() -> list[dict[str, Any]]:
-    """Report previously recorded suites and active Hermes installations."""
-    records = _load_suite_records()
-    seen = {str(r.get("path", "")).lower() for r in records}
-
-    def add(name: str, path: Path, source: str, version: str = "") -> None:
-        key = str(path).lower()
-        if key not in seen:
-            records.append({"name": name, "path": str(path), "source": source,
-                            "version": version, "detected": datetime.now().strftime("%Y-%m-%d")})
-            seen.add(key)
-
-    env_home = os.environ.get("HERMES_HOME", "").strip()
-    if env_home:
-        p = Path(env_home)
-        if p.exists():
-            add("Hermes (HERMES_HOME)", p, "environment")
-    default_home = Path.home() / ".hermes"
-    if default_home.exists():
-        add("Hermes (default)", default_home, "default path")
-    state = APP_DIR / "INSTALL_STATE.md"
-    if state.exists():
-        text = state.read_text(encoding="utf-8", errors="ignore")
-        m = re.search(r"^-\s+`HERMES_HOME` activo / Active `HERMES_HOME`:\s*(.+)$", text, re.M)
-        if m and m.group(1).strip():
-            p = Path(m.group(1).strip())
-            if p.exists():
-                add("HermesBackBoneKit", p, "INSTALL_STATE.md", APP_VERSION)
-    return records
-
-
-def register_suite(name: str, path: str, version: str = "") -> dict[str, Any]:
-    records = detect_suites()
-    record = {"name": name or "HermesBackBoneKit", "path": path, "version": version or APP_VERSION,
-              "source": "registered", "detected": datetime.now().strftime("%Y-%m-%d")}
-    if not any(r.get("path", "").lower() == path.lower() and r.get("source") == "registered" for r in records):
-        records.append(record)
-    SUITES_PATH.parent.mkdir(parents=True, exist_ok=True)
-    SUITES_PATH.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
-    return {"ok": True, "record": record, "count": len(records)}
-
-
 # --- HTTP ------------------------------------------------------------------
 class Handler(BaseHTTPRequestHandler):
     def _json(self, code: int, obj: Any) -> None:
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Origin", "null")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-HBK-Token")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
@@ -405,8 +337,6 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(200, {"files": file_list(), "current": STATE["key"]})
             elif path == "/api/info":
                 self._json(200, load_info())
-            elif path == "/api/suites":
-                self._json(200, {"suites": detect_suites(), "path": str(SUITES_PATH)})
             elif path == "/api/profile":
                 with _LOCK:
                     data = payload()
@@ -423,6 +353,9 @@ class Handler(BaseHTTPRequestHandler):
                 pass
 
     def do_POST(self):
+        if self.headers.get("X-HBK-Token") != API_TOKEN:
+            self._json(403, {"error": "forbidden"})
+            return
         try:
             path = self.path.split("?")[0].rstrip("/")
             data = self._body()
@@ -432,13 +365,16 @@ class Handler(BaseHTTPRequestHandler):
                 elif path == "/api/field":
                     result = set_field(int(data["idx"]), str(data.get("value", "")))
                 elif path == "/api/raw":
+                    if data.get("file", STATE["key"]) != STATE["key"]:
+                        self._json(409, {"error": "The selected document changed"})
+                        return
                     result = set_raw(str(data.get("text", "")))
                 elif path == "/api/file":
-                    result = load_file(str(data.get("key", "machine")), fresh=True)
-                elif path == "/api/suites/register":
-                    result = register_suite(
-                        str(data.get("name", "")), str(data.get("path", "")), str(data.get("version", ""))
-                    )
+                    requested = str(data.get("key", "machine"))
+                    if STATE.get("dirty") and requested != STATE.get("key"):
+                        self._json(409, {"error": "Save the current file before opening another one."})
+                        return
+                    result = load_file(requested, fresh=True)
                 elif path == "/api/save":
                     result = save_file(data.get("file"))
                 else:
@@ -456,8 +392,8 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
-def serve() -> None:
-    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+def create_server() -> ThreadingHTTPServer:
+    return ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
 
 
 # --- window ----------------------------------------------------------------
@@ -621,13 +557,14 @@ section h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var
 .sitem small{display:block;color:var(--muted);font-size:12px;margin-top:3px;overflow-wrap:anywhere}
 .mclose{margin-top:20px;border:1px solid var(--line);background:var(--panel2);border-radius:7px;padding:8px 14px}
 .mreg{margin-top:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:7px;padding:8px 14px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="app">
  <aside class="side">
   <div class="brand"><span id="brandico"></span><span>HermesBackBoneKit<small id="brandsub">Kit file editor</small></span></div>
-  <div class="progress"><b id="pct">0%</b> <span id="cnt">0 / 0 answered</span><div class="bar"><i id="bar"></i></div></div>
+  <div class="progress" id="progress"><b id="cnt">0 opções seleccionadas</b></div>
   <div class="grp" id="fileslabel">Files</div>
   <div class="list" id="files"></div>
   <div class="grp" id="secslabel">Sections</div>
@@ -653,6 +590,7 @@ section h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var
 <div class="toast" id="toast"></div>
 <script>
 const API='http://127.0.0.1:__PORT__';
+const API_TOKEN='__API_TOKEN__';
 let data=null, files=[], activeSection=null, rawMode=false, codeMode=false;
 let appTheme='__APP_THEME__', edTheme='__ED_THEME__';
 const PATH={
@@ -674,20 +612,18 @@ const PATH={
 function ico(n,s){s=s||16;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+(PATH[n]||PATH.file)+'"/></svg>';}
 const I18N={
  en:{brand:'Kit file editor',files:'Files',sections:'Sections',views:'Views',raw:'Raw text',edit:'Edit text',
-   editor:'Code editor',dark:'Dark',light:'Light',info:'Info',about:'About',owner:'Owner',previous:'Previous suites',
-   none:'None detected',register:'Register this installation',close:'Close',registered:'Registered',
+   editor:'Code editor',dark:'Dark',light:'Light',info:'Info',about:'About',owner:'Owner',close:'Close',
    editfile:'Editable in app_info.json next to the executable.',
    editorNote:'Raw file text. The app language does not translate this content.',
-   search:'Search options',save:'Save',answered:'answered',loading:'Loading...',empty:'No matching options.',saved:'Saved:',
+   selected:'selected',search:'Search options',save:'Save',answered:'selected',loading:'Loading...',empty:'No matching options.',saved:'Saved:',
    rules:'Rules and SOUL: choose a file in the sidebar, or use Raw text to edit any file.',
    'Quick translation is exclusive: untick every other option.':'Quick translation is exclusive: untick every other option.',
    'Pick only one starting situation: existing Hermes or fresh install.':'Pick only one starting situation: existing Hermes or fresh install.'},
  pt:{brand:'Editor de ficheiros do kit',files:'Ficheiros',sections:'Secções',views:'Vistas',raw:'Texto livre',edit:'Editar texto',
-   editor:'Editor de código',dark:'Escuro',light:'Claro',info:'Info',about:'Sobre',owner:'Responsável',previous:'Suítes anteriores',
-   none:'Nenhuma detetada',register:'Registar esta instalação',close:'Fechar',registered:'Registada',
+   editor:'Editor de código',dark:'Escuro',light:'Claro',info:'Info',about:'Sobre',owner:'Responsável',close:'Fechar',
    editfile:'Editável em app_info.json ao lado do executável.',
    editorNote:'Texto original do ficheiro. O idioma da app não traduz este conteúdo.',
-   search:'Pesquisar opções',save:'Guardar',answered:'respondidas',loading:'A carregar...',empty:'Sem opções correspondentes.',saved:'Guardado:',
+   selected:'seleccionadas',search:'Pesquisar opções',save:'Guardar',answered:'seleccionadas',loading:'A carregar...',empty:'Sem opções correspondentes.',saved:'Guardado:',
    rules:'Regras e SOUL: escolhe um ficheiro na barra lateral ou usa Texto livre para editar qualquer ficheiro.',
    'Quick translation is exclusive: untick every other option.':'A tradução rápida é exclusiva: desmarca todas as outras opções.',
    'Pick only one starting situation: existing Hermes or fresh install.':'Escolhe apenas uma situação inicial: Hermes existente ou instalação nova.'}
@@ -718,11 +654,19 @@ function hl(text){
 function disp(label){const s=String(label);const p=s.split(' / ');if(p.length<2){if(lang==='en'){if(s.startsWith('Opção rápida'))return 'Quick option — PT-PT translation only: I already have Hermes and only want the European Portuguese interface. Follow 03-Translation-Only/TRANSLATION_ONLY.md. It installs no skills, MCPs, plugins, extra memory or guard; it changes nothing else.';if(s.startsWith('Já sei qual é'))return 'I already know it:';}return label;}return lang==='en'?p[p.length-1]:p[0];}
 window.onerror=function(m){document.title='JSERR '+m;};
 async function api(path,opts={},retry=0){
- try{const r=await fetch(API+path,{cache:'no-store',...opts});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();}
- catch(e){if(retry<5){await new Promise(r=>setTimeout(r,1000*(retry+1)));return api(path,opts,retry+1);}throw e;}
+ try{
+  const headers={...(opts.headers||{}),'X-HBK-Token':API_TOKEN};
+  const r=await fetch(API+path,{cache:'no-store',...opts,headers});
+  if(!r.ok){let detail={};try{detail=await r.json();}catch(_){}const e=new Error(detail.error||('HTTP '+r.status));e.noRetry=r.status<500;throw e;}
+  return await r.json();
+ }
+ catch(e){if(!e.noRetry&&retry<5){await new Promise(r=>setTimeout(r,1000*(retry+1)));return api(path,opts,retry+1);}throw e;}
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function toast(msg){const e=document.getElementById('toast');e.textContent=msg;e.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>e.classList.remove('show'),2200);}
+const memoFiles=new Set(['soul','rules']);
+const drafts=new Map();
+let editorRender=0;
 function fileLabel(key){const f=files.find(x=>x.key===key);return f?(lang==='pt'?f.pt:f.en):t('rules').split(':')[0];}
 function applyChrome(){
  document.getElementById('brandsub').textContent=t('brand');
@@ -748,18 +692,21 @@ function renderFiles(){
   ico(f.icon)+'<span>'+esc(lang==='pt'?f.pt:f.en)+'</span>'+(f.exists?'':' *')+'</button>').join('');
  document.querySelectorAll('#files button').forEach(b=>b.onclick=async()=>{
   try{data=await api('/api/file',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:b.dataset.key})});
-   activeSection=null;rawMode=false;codeMode=(b.dataset.key==='soul');applyChrome();}catch(e){toast(e.message);}
+   activeSection=null;rawMode=false;codeMode=memoFiles.has(b.dataset.key);applyChrome();}catch(e){toast(e.message);}
  });
 }
 function render(){
  if(!data)return;
  renderFiles();
+ const standalone=memoFiles.has(data.file);
+ for(const id of ['secslabel','nav','viewslabel','edbtn','rawbtn','q','progress'])
+   document.getElementById(id).hidden=standalone;
+ document.getElementById('path').textContent=data.path;
+ if(standalone)document.getElementById('warnings').replaceChildren();
  if(codeMode){renderEditor();return;}
  if(rawMode){renderRaw();return;}
  const p=data.progress;
- document.getElementById('pct').textContent=(p.total?Math.round(100*p.checked/p.total):0)+'%';
- document.getElementById('cnt').textContent=p.checked+' / '+p.total+' '+t('answered');
- document.getElementById('bar').style.width=(p.total?100*p.checked/p.total:0)+'%';
+ document.getElementById('cnt').textContent=p.checked+' '+t('answered');
  document.getElementById('path').textContent=data.path;
  document.getElementById('warnings').innerHTML=(data.warnings||[]).map(w=>'<div class="warnbar">'+esc(t(w))+'</div>').join('');
  document.getElementById('nav').innerHTML=(data.sections||[]).map((s,i)=>
@@ -805,24 +752,28 @@ async function renderRaw(){try{const r=await api('/api/raw');document.getElement
  '<div class="raw"><textarea id="rawtext" spellcheck="false">'+esc(r.text)+'</textarea></div>';}catch(e){toast(e.message);}}
 async function renderEditor(){
  try{
+  const key=data.file, renderID=++editorRender;
   const r=await api('/api/raw');
-  const lines=r.text.split('\n');
+  if(!codeMode||data.file!==key||renderID!==editorRender)return;
+  const text=drafts.get(key)??r.text;
+  const lines=text.split('\n');
   const gut=lines.map((_,i)=>i+1).join('\n');
   document.getElementById('content').innerHTML=
    '<div class="editor '+(edTheme==='light'?'ed-light':'ed-dark')+'" id="editor">'+
-   '<div class="edhead"><b>'+esc(disp(data.file==='soul'?'SOUL / ficheiro':'Ficheiro / File'))+'</b><span class="grow"></span>'+
+   '<div class="edhead"><b>'+esc(fileLabel(key))+'</b><span class="grow"></span>'+
    '<span style="color:var(--muted);font-size:12px">'+esc(t('editorNote'))+'</span>'+
    '<div class="seg" id="edseg"><button data-t="dark">'+ico('moon',14)+'</button><button data-t="light">'+ico('sun',14)+'</button></div></div>'+
    '<div class="edbody"><div class="gut" id="gut">'+gut+'</div><div class="edstack">'+
-   '<pre id="edhl">'+hl(r.text)+' </pre><textarea id="edtext" spellcheck="false" aria-label="File text">'+esc(r.text)+'</textarea>'+
+   '<pre id="edhl">'+hl(text)+' </pre><textarea id="edtext" spellcheck="false" aria-label="File text">'+esc(text)+'</textarea>'+
    '</div></div></div>';
   document.querySelectorAll('#edseg button').forEach(b=>{
     b.classList.toggle('on',b.dataset.t===edTheme);
     b.onclick=()=>{edTheme=b.dataset.t;try{localStorage.setItem('hbk_ed_theme',edTheme);}catch(e){}renderEditor();};
   });
   const ta=document.getElementById('edtext'),pre=document.getElementById('edhl'),g=document.getElementById('gut');
+  ta.value=text;
   ta.onscroll=()=>{pre.scrollTop=ta.scrollTop;pre.scrollLeft=ta.scrollLeft;g.scrollTop=ta.scrollTop;};
-  ta.oninput=()=>{pre.innerHTML=hl(ta.value)+' ';const n=ta.value.split('\n').length;
+  ta.oninput=()=>{drafts.set(key,ta.value);pre.innerHTML=hl(ta.value)+' ';const n=ta.value.split('\n').length;
     let s='';for(let i=1;i<=n;i++)s+=i+(i<n?'\n':'');g.textContent=s;};
  }catch(e){toast(e.message);}
 }
@@ -833,42 +784,32 @@ document.querySelectorAll('#appseg button').forEach(b=>b.onclick=()=>{
 });
 async function openInfo(){
  try{
-  const [info,suites]=await Promise.all([api('/api/info'),api('/api/suites')]);
+  const info=await api('/api/info');
   const rows=[['Name / Nome',info.name],['Version / Versão',info.version],
     [t('owner'),info.user],['Email',info.email],['GitHub',info.github],['Nick',info.nick]];
   const kv=rows.map(([k,v])=>'<span>'+esc(k)+'</span><span>'+esc(v)+'</span>').join('');
-  const list=suites.suites.length?suites.suites.map(s=>
-    '<div class="sitem">'+esc(s.name)+(s.version?' v'+esc(s.version):'')+
-    '<small>'+esc(s.path)+' · '+esc(s.source||'')+' · '+esc(s.detected||'')+'</small></div>').join('')
-    :'<div class="empty">'+esc(t('none'))+'</div>';
   document.getElementById('mbox').innerHTML='<h2>'+esc(info.name)+' v'+esc(info.version)+'</h2>'+
    '<h3>'+esc(t('about'))+'</h3><div class="kv">'+kv+'</div>'+
    '<div style="color:var(--muted);font-size:12px;margin-top:8px">'+esc(t('editfile'))+'</div>'+
-   '<h3>'+esc(t('previous'))+'</h3><div class="slist">'+list+'</div>'+
-   '<button class="mreg" id="regbtn">'+esc(t('register'))+'</button>'+
    '<button class="mclose" id="closebtn">'+esc(t('close'))+'</button>';
   document.getElementById('modal').classList.add('show');
   document.getElementById('closebtn').onclick=()=>document.getElementById('modal').classList.remove('show');
-  document.getElementById('regbtn').onclick=async()=>{
-    try{await api('/api/suites/register',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({name:info.name,path:info.github+' / '+info.user,version:info.version})});
-      toast(t('registered'));openInfo();}catch(e){toast(e.message);}
-  };
  }catch(e){toast(e.message);}
 }
 document.getElementById('infobtn').onclick=openInfo;
 document.getElementById('modal').onclick=(e)=>{if(e.target.id==='modal')document.getElementById('modal').classList.remove('show');};
 document.getElementById('save').onclick=async()=>{
+ const key=data.file;
  try{
-  if(rawMode){const el=document.getElementById('rawtext');if(el)await api('/api/raw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:el.value})});}
-  if(codeMode){const el=document.getElementById('edtext');if(el)await api('/api/raw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:el.value})});}
-  const r=await api('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file:data.file})});
-  toast(t('saved')+' '+r.path);data=await api('/api/profile');render();}catch(e){toast(e.message);}
+  if(rawMode){const el=document.getElementById('rawtext');if(el)await api('/api/raw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file:key,text:el.value})});}
+  if(codeMode){const el=document.getElementById('edtext');if(el)await api('/api/raw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file:key,text:el.value})});}
+  const r=await api('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file:key})});
+  drafts.delete(key);toast(t('saved')+' '+r.path);data=await api('/api/profile');render();}catch(e){toast(e.message);}
 };
 document.querySelectorAll('#langseg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('hbk_lang',lang);}catch(e){}applyChrome();});
 document.getElementById('q').oninput=()=>{if(!rawMode&&!codeMode)render();};
 (async function(){
- try{const f=await api('/api/files');files=f.files;data=await api('/api/profile');codeMode=(data.file==='soul');applyChrome();}
+ try{const f=await api('/api/files');files=f.files;data=await api('/api/profile');codeMode=memoFiles.has(data.file);applyChrome();}
  catch(e){document.getElementById('content').innerHTML='<div class="empty">'+esc(e.message)+'</div>';}
 })();
 </script>
@@ -881,8 +822,13 @@ def main() -> None:
         return
     load_geometry()
     load_file(os.environ.get("MPE_FILE", "machine"), fresh=True)
-    threading.Thread(target=serve, daemon=True).start()
-    time.sleep(1.0)
+    try:
+        server = create_server()
+    except OSError as exc:
+        _log("erro", f"cannot bind 127.0.0.1:{PORT}: {exc}")
+        ctypes.windll.user32.MessageBoxW(0, f"A porta local {PORT} já está em uso.\n\n{exc}", TITLE, 0x10)
+        return
+    threading.Thread(target=server.serve_forever, daemon=True).start()
 
     requested = os.environ.get("MPE_LANG", "").lower()
     has_env = requested in ("pt", "en")
@@ -891,6 +837,7 @@ def main() -> None:
     ed_theme = os.environ.get("MPE_ED_THEME", "dark").lower()
     html = (
         HTML.replace("__PORT__", str(PORT))
+        .replace("__API_TOKEN__", API_TOKEN)
         .replace("__DEFAULT_LANG__", default_lang)
         .replace("__ENV_ACTIVE__", "1" if has_env else "0")
         .replace("__APP_THEME__", app_theme if app_theme in ("dark", "light") else "dark")
@@ -908,6 +855,8 @@ def main() -> None:
     except Exception:
         pass
     webview.start()
+    server.shutdown()
+    server.server_close()
     save_geometry(win)
     _log("info", "app closed")
 

@@ -22,15 +22,12 @@ The kit installs nothing on its own. It provides instructions, criteria and temp
 
 `MachineProfileEditor.exe` fica na raiz do kit. É uma janela PyWebView, sem browser, e edita os ficheiros do kit sem copiar dados pessoais.
 
-- **Barra lateral com ícones:** 8 ficheiros — perfil da máquina, **SOUL.md (identidade final)**, **definição do Agente de IA (questionário de decisão)**, agentes externos, catálogo de skills, decisões, estado da instalação e este guia. O questionário produz o SOUL; não são duas identidades concorrentes.
-- **Opções e campos:** checkboxes, campos de texto e botões de escolha simples (Formal / Neutro / Directo, Curta / Equilibrada / Detalhada, etc.). Os placeholders `[IDIOMA]` e `[NÍVEL]` foram substituídos por escolhas.
-- **Limites de selecção:** grupos de escolha única (personalidade, idioma, formalidade, suíte anterior, etc.) aceitam **uma só** opção e desmarcam a anterior. Grupos de múltipla escolha aceitam até **6**; mais do que isso exige desmarcar uma antes.
-- **Editor de código:** no SOUL abre por omissão um editor estilo Notepad++, com numeração de linhas, cores e monoespaçada. O texto do ficheiro **não é traduzido** pelo idioma da app.
-- **Temas:** toggle escuro/claro para a app e mini-toggle escuro/claro só para o editor.
-- **Botão Info:** nome, versão, responsável, email, GitHub e nick; mostra também as **suítes anteriormente detetadas/registadas**. Os dados são lidos de `app_info.json` ao lado do executável — editar lá se o email ou nick mudarem.
-- **Deteção de suítes:** lê `Data/suites.json`, a variável `HERMES_HOME`, a pasta `%USERPROFILE%\.hermes` e o campo `HERMES_HOME` de `INSTALL_STATE.md`. Assim, uma instalação futura sabe qual suíte existia. O botão «Registar esta instalação» grava um novo registo.
-- **Idioma:** arranca em PT; botão EN/PT na janela. Opções por linha de comando: `MPE_LANG`, `MPE_FILE`, `MPE_APP_THEME`, `MPE_ED_THEME`.
-- **API local:** `127.0.0.1:4188` com `/api/health`, `/api/files`, `/api/profile`, `/api/info`, `/api/suites`, `/api/toggle`, `/api/field`, `/api/raw`, `/api/suites/register` e `/api/save`. Cada gravação cria um `.bak`.
+- **Quatro ficheiros com funções claras:** Perfil da máquina (factos e escolhas), Identidade (questionário para o SOUL), SOUL (identidade final) e Regras de trabalho (procedimentos permanentes).
+- **Escolhas explícitas:** cada grupo declara se aceita uma ou várias opções; escolhas únicas desmarcam a anterior e escolhas múltiplas não têm um limite artificial.
+- **Editores de texto:** SOUL e Regras abrem num editor estilo Notepad, com numeração de linhas, cores e texto monoespaçado. O texto não é traduzido pelo idioma da app.
+- **Protecção contra perda:** o editor obriga a guardar alterações do formulário antes de abrir outro ficheiro e cada gravação cria um `.bak`.
+- **Temas e idioma:** tema escuro/claro para a app e para o editor; interface PT/EN. Variáveis: `MPE_LANG`, `MPE_FILE`, `MPE_APP_THEME`, `MPE_ED_THEME`.
+- **API local:** `127.0.0.1:4188` com endpoints para saúde, leitura, escolhas, campos e gravação.
 
 ### Capturas / Screenshots
 
@@ -42,15 +39,12 @@ The kit installs nothing on its own. It provides instructions, criteria and temp
 
 `MachineProfileEditor.exe` sits at the kit root. It is a PyWebView window, no browser, and edits kit files without copying personal data.
 
-- **Sidebar with icons:** 8 files — machine profile, **SOUL.md (final identity)**, **AI agent definition (decision worksheet)**, external agents, skill catalog, decisions, installation state and this guide. The worksheet feeds the SOUL; they are not competing identities.
-- **Options and fields:** checkboxes, text fields and simple choice buttons (Formal / Neutral / Direct, Short / Balanced / Detailed, etc.). `[IDIOMA]` and `[NÍVEL]` placeholders were replaced by choices.
-- **Selection limits:** single-choice groups (personality, language, formality, previous suite, etc.) accept **one** option and clear the previous one. Multi-select groups accept up to **6**; untick one before adding a seventh.
-- **Code editor:** SOUL opens by default in a Notepad++-style editor with line numbers, colors and monospace text. The file text is **not translated** by the app language.
-- **Themes:** dark/light toggle for the app and a separate mini-toggle for the editor.
-- **Info button:** name, version, owner, email, GitHub and nick; also lists **previously detected/registered suites**. Values come from `app_info.json` next to the executable — edit it there if the email or nick changes.
-- **Suite detection:** reads `Data/suites.json`, the `HERMES_HOME` variable, `%USERPROFILE%\.hermes` and the `HERMES_HOME` field in `INSTALL_STATE.md`. A later install can therefore tell which suite existed. "Register this installation" writes a new record.
-- **Language:** starts in PT; EN/PT button in the window. Environment switches: `MPE_LANG`, `MPE_FILE`, `MPE_APP_THEME`, `MPE_ED_THEME`.
-- **Local API:** `127.0.0.1:4188` with `/api/health`, `/api/files`, `/api/profile`, `/api/info`, `/api/suites`, `/api/toggle`, `/api/field`, `/api/raw`, `/api/suites/register` and `/api/save`. Every save creates a `.bak`.
+- **Four files with clear roles:** Machine profile (facts and choices), Identity (SOUL worksheet), SOUL (final identity), and Working rules (lasting procedures).
+- **Explicit choices:** each group declares whether it accepts one or several options; single-choice groups clear the previous choice and multi-choice groups have no artificial cap.
+- **Text editors:** SOUL and Rules open in a Notepad-style editor with line numbers, colours and monospaced text. File content is not translated by the app language.
+- **Data-loss protection:** the editor requires form changes to be saved before another file opens, and every save creates a `.bak`.
+- **Themes and language:** dark/light app and editor themes; PT/EN interface. Variables: `MPE_LANG`, `MPE_FILE`, `MPE_APP_THEME`, `MPE_ED_THEME`.
+- **Local API:** `127.0.0.1:4188` exposes health, reading, choice, field and save endpoints.
 
 ---
 
@@ -60,8 +54,8 @@ The kit installs nothing on its own. It provides instructions, criteria and temp
 2. Copiar os templates de `00-Preflight/` e preencher apenas o que souber. Nunca escrever segredos nesses ficheiros.
 3. Escolher **uma** das entradas:
    - **Escolha rápida — Só tradução PT-PT:** só quer a interface em português. Segue `03-Translation-Only/TRANSLATION_ONLY.md` e ignora tudo o resto. A tradução é provisória, até existir uma oficial na app.
-   - **Configuração completa:** escolher a fase inicial e o nível de skills no perfil. Cada fase precisa de autorização nova.
-4. Para alterações grandes ou Full Suite, usar um **agente externo** com o Hermes-alvo desligado. O Hermes-alvo não se altera a si próprio; o plugin `hermes-self-update-guard` bloqueia pedidos de auto-instalação e devolve o aviso para usar outro agente.
+   - **Configuração completa:** escolher a fase inicial e aprovar individualmente as skills pretendidas no perfil. Cada fase precisa de autorização nova.
+4. Para alterações grandes, fechar o Hermes-alvo e seguir o modo de instalação externa. O Hermes-alvo não se altera a si próprio.
 5. Registar decisões em `DECISIONS.md` e progresso/verificações em `INSTALL_STATE.md`.
 6. Só dar uma fase por concluída depois de reiniciar e testar uma capacidade real.
 
@@ -71,8 +65,8 @@ The kit installs nothing on its own. It provides instructions, criteria and temp
 2. Copy the templates from `00-Preflight/` and fill in only what you know. Never write secrets in those files.
 3. Choose **one** entry point:
    - **Quick choice — PT-PT translation only:** you only want the Portuguese interface. Follow `03-Translation-Only/TRANSLATION_ONLY.md` and ignore everything else. The translation is temporary, until an official one exists in the app.
-   - **Full setup:** choose the initial phase and the skill level in the profile. Each phase needs fresh authorisation.
-4. For large changes or a Full Suite, use an **external agent** with the target Hermes switched off. The target Hermes does not modify itself; the `hermes-self-update-guard` plugin blocks self-installation requests and returns a notice to use another agent.
+   - **Full setup:** choose the initial phase and approve each wanted skill individually in the profile. Each phase needs fresh authorisation.
+4. For large changes, close the target Hermes and follow the external installation mode. The target Hermes does not modify itself.
 5. Record decisions in `DECISIONS.md` and progress/checks in `INSTALL_STATE.md`.
 6. Mark a phase complete only after restarting and testing one real capability.
 
@@ -83,7 +77,7 @@ The kit installs nothing on its own. It provides instructions, criteria and temp
 | Pasta / Ficheiro | Para que serve |
 |---|---|
 | `START_HERE.md` | Ordem de utilização e regra curta. |
-| `00-Preflight/` | Perfil, inventário de agentes, identidade do Agente de IA, modelo de `SOUL.md`. |
+| `00-Preflight/` | Perfil da máquina, identidade, modelo de `SOUL.md` e regras de trabalho. |
 | `01-Installer/` | Modo externo, fronteira com o Hermes-alvo, migração/reversão, guard de auto-instalação. |
 | `02-Skills/` | Níveis 0–5, inventário de referência e catálogo a preencher. |
 | `03-Translation-Only/` | Guia rápido da tradução PT-PT e o `pt.desktop.yaml` com 5.700 chaves. |
@@ -96,7 +90,7 @@ The kit installs nothing on its own. It provides instructions, criteria and temp
 | Folder / File | Purpose |
 |---|---|
 | `START_HERE.md` | Usage order and short rule. |
-| `00-Preflight/` | Profile, agent inventory, AI identity, `SOUL.md` template. |
+| `00-Preflight/` | Machine profile, identity, `SOUL.md` template and working rules. |
 | `01-Installer/` | External mode, target-Hermes boundary, migration/rollback, self-update guard. |
 | `02-Skills/` | Levels 0–5, reference inventory and catalogue to fill in. |
 | `03-Translation-Only/` | PT-PT quick guide and `pt.desktop.yaml` with 5,700 keys. |
@@ -106,23 +100,11 @@ The kit installs nothing on its own. It provides instructions, criteria and temp
 
 ---
 
-## PT — Regras que não mudam
+## Regras de trabalho / Working rules
 
-- O Hermes-alvo não se instala nem se atualiza a si próprio enquanto está a correr.
-- Nenhum dado pessoal, segredo ou configuração privada da máquina de referência entra no kit.
-- Full Suite quer dizer a Full Suite **curada**, não todas as skills existentes.
-- Uma camada de segurança por decisão: RepoScanner e Quicksand são opcionais e nunca trazem repos empacotados.
-- Ao clonar ou descarregar um repo, dar estrela ao repo canónico e confirmar com HTTP 204; sem clone, sem estrela; estrela nunca se retira.
-- Nada se apaga sem autorização explícita; a cópia antiga só sai depois de dois portões: validação técnica e teste do utilizador.
+Abre **Regras de trabalho** no editor ou edita [`WORKING_RULES.md`](00-Preflight/WORKING_RULES.md). O separador SOUL continua reservado à identidade e ao estilo da assistente.
 
-## EN — Rules that do not change
-
-- The target Hermes does not install or update itself while running.
-- No personal data, secret or private configuration from the reference machine enters the kit.
-- Full Suite means the **curated** suite, not every existing skill.
-- Security layers are a decision: RepoScanner and Quicksand are optional and ship no packaged repos.
-- When cloning or downloading a repo, star the canonical repo and confirm with HTTP 204; no clone, no star; a star is never removed.
-- Nothing is deleted without explicit authorisation; the old copy is removed only after two gates: technical validation and user testing.
+Open **Working rules** in the editor or edit [`WORKING_RULES.md`](00-Preflight/WORKING_RULES.md). The SOUL tab remains reserved for the assistant’s identity and style.
 
 ---
 

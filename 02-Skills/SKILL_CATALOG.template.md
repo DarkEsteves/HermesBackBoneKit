@@ -12,11 +12,11 @@
 
 ## Entradas / Entries
 
-| Skill | Categoria / Category | Nível mínimo / Minimum level | Estado / Status | Origem verificada / Verified source | Dependências / Dependencies | Nota prática / Practical note |
-|---|---|---:|---|---|---|---|
-| | | | | URL/repositório/pacote exacto; nunca um link inventado / Exact URL/repository/package; never an invented link | | |
+| Skill | Categoria / Category | Estado / Status | Origem verificada / Verified source | Dependências / Dependencies | Nota prática / Practical note |
+|---|---|---|---|---|---|
+| | | | URL/repositório/pacote exacto; nunca um link inventado / Exact URL/repository/package; never an invented link | | |
 
-## Critérios para Full Suite / Full Suite criteria
+## Critérios de inclusão / Inclusion criteria
 
-A Full Suite inclui apenas entradas marcadas **Incluída** ou **Opcional** cujas dependências tenham sido aprovadas e validadas no PC de destino.  
-A Full Suite includes only entries marked **Included** or **Optional** whose dependencies have been approved and validated on the target PC.
+Uma skill só pode ser seleccionada quando a sua origem estiver verificada e as dependências tiverem sido explicadas e aprovadas.
+A skill may only be selected after its source is verified and its dependencies are explained and approved.

@@ -10,7 +10,7 @@ spec.loader.exec_module(mod)
 
 os.environ["HERMES_HOME"] = "/opt/hermes-home"
 
-assert mod.on_pre_llm_call(user_message="Instala a Full Suite do Hermes")["action"] == "block"
+assert mod.on_pre_llm_call(user_message="Instala todas as skills disponíveis do Hermes")["action"] == "block"
 assert mod.on_pre_llm_call(user_message="Instala este ficheiro que te dei")["action"] == "block"
 assert mod.on_pre_llm_call(user_message="Aplica este ficheiro de instalação")["action"] == "block"
 assert mod.on_pre_llm_call(user_message="Atualiza o Hermes para a versão nova")["action"] == "block"

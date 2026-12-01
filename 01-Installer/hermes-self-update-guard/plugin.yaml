@@ -1,6 +1,6 @@
 name: hermes-self-update-guard
 version: 1.0.0
-description: "Blocks the target Hermes from installing or updating its own runtime; maintenance must be performed by an external agent while Hermes is stopped."
+description: "Blocks the target Hermes from installing or updating its own runtime; maintenance must use an independent installation process while Hermes is stopped."
 author: "Hermes Backbone Kit"
 provides_hooks:
   - pre_llm_call

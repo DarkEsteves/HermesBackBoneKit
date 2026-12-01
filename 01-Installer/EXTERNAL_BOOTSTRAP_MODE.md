@@ -2,8 +2,8 @@
 
 ## Main rule
 
-> **The Hermes instance being changed must not install a full suite into itself while it is running, nor read this installation file.**  
-> Installation is performed by an **external agent** chosen by the user — for example OpenCode, Codex, Cline, Claude Code or another agent already listed in `AGENTS_INVENTORY.md`. The kit and instructions remain outside `HERMES_HOME`; the target Hermes is off while files are written.
+> **The Hermes instance being changed must not perform a large installation into itself while it is running, nor read this installation file.**
+> Installation is performed by an **independently launched process or tool** chosen by the user. The kit and instructions remain outside `HERMES_HOME`; the target Hermes is off while files are written.
 
 This avoids locked files, configuration read halfway through a change, an inconsistent gateway state and sessions that fail to see skills or tools.
 
@@ -13,7 +13,7 @@ This avoids locked files, configuration read halfway through a change, an incons
 
 Mandatory for:
 
-- **Full Suite** installation;
+- any large installation;
 - an update that changes many files inside `HERMES_HOME`;
 - changes to Desktop, gateway, memory providers, plugins, MCPs, PATH or shared configuration;
 - folder or profile migrations;
@@ -25,12 +25,12 @@ For an isolated Markdown skill, Hermes can normally discover it in the next sess
 
 ## Required procedure
 
-### 1. Choose the external installer
+### 1. Choose the independent installation process
 
-- [ ] The user selected the external agent:
-- [ ] The agent is listed in `AGENTS_INVENTORY.md`.
-- [ ] The agent has access only to the paths it needs.
-- [ ] The agent received `EXTERNAL_INSTALLER_ONLY.md`, `MACHINE_PROFILE.md`, `INSTALL_STATE.md`, `DECISIONS.md` and, when applicable, `MIGRATION_AND_ROLLBACK.md`.
+- [ ] The user selected the installation process or tool:
+- [ ] It runs independently from the target Hermes.
+- [ ] It has access only to the paths it needs.
+- [ ] It received `EXTERNAL_INSTALLER_ONLY.md`, `MACHINE_PROFILE.md`, `INSTALL_STATE.md`, `DECISIONS.md` and, when applicable, `MIGRATION_AND_ROLLBACK.md`.
 
 ### 2. Stop the target Hermes
 
@@ -57,7 +57,7 @@ Record the backup path and verification in `INSTALL_STATE.md`.
 
 ### 4. Install in blocks
 
-- Apply only the level approved in `MACHINE_PROFILE.md`.
+- Apply only the skills and modules individually approved in `MACHINE_PROFILE.md`.
 - Skills **do not ship inside the kit**: download each one from its exact recorded source, confirm it exists and perform the security review before installing.
 - Do not install optional modules that were not ticked.
 - After each block, record sources, changed files, versions, commands and results.
@@ -76,7 +76,7 @@ Record the backup path and verification in `INSTALL_STATE.md`.
 1. Start the gateway, if present.
 2. Confirm health and expected tools.
 3. Open the Desktop.
-4. Confirm that a request such as "Install the Hermes Full Suite" returns the `hermes-self-update-guard` block message.
+4. Confirm that a request such as "Install every available Hermes skill" returns the `hermes-self-update-guard` block message.
 5. Open a new session and test one real capability of each installed module.
 6. Mark the phase complete only after the real tests pass.
 
@@ -84,9 +84,9 @@ Record the backup path and verification in `INSTALL_STATE.md`.
 
 ## External installer limits
 
-- It does not copy conversations, sessions, `auth.json`, browser profiles or tokens from another agent into Hermes.
+- It does not copy conversations, sessions, `auth.json`, browser profiles or tokens from another installation into Hermes.
 - It does not change provider/model, permissions, remote integrations or autostart without a recorded decision.
-- It does not install everything merely because "Full Suite" was selected: it respects the portable catalog, verified dependencies and exclusions.
+- It installs only explicitly selected and approved skills; no preset authorises installing everything.
 - It does not declare success without validating after the restart.
 
 ---

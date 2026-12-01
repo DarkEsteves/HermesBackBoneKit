@@ -26,8 +26,8 @@
 - Perfil de utilizador Desktop / Desktop user-data path:
 - Guard de auto-instalação activo / Self-update guard active: [ ] Não verificado / Not verified  [ ] Validado / Validated
 - Excepções aprovadas fora do caminho-base (`AppData`, `ProgramData`, etc.) / Approved exceptions outside the base path (`AppData`, `ProgramData`, etc.):
-- Agente externo instalador / External installer agent:
-- Nível escolhido / Selected level:
+- Processo/ferramenta de instalação independente / Independent installation process/tool:
+- Skills aprovadas individualmente / Individually approved skills:
 - Camadas de segurança escolhidas / Security layers chosen: [ ] Nenhuma / None  [ ] RepoScanner  [ ] Quicksand  [ ] Ambas / Both
 - Regra de estrelas aprovada / Star rule approved: [ ] Não / No  [ ] Sim, registar em `DECISIONS.md` / Yes, record in `DECISIONS.md`
 - Ferramentas descarregadas e verificadas / Tools downloaded and verified: [ ] Não aplicável / N/A  [ ] Em curso / In progress  [ ] Concluído / Done

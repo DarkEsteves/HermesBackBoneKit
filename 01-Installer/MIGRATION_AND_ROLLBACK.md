@@ -2,9 +2,9 @@
 
 ## Main rule
 
-> If the person already has Hermes, the old installation is preserved in full until **two validations** occur:  
-> 1. the external agent completes technical tests;  
-> 2. the user tests the new Hermes and explicitly confirms they are satisfied.  
+> If the person already has Hermes, the old installation is preserved in full until **two validations** occur:
+> 1. the independent installation process completes technical tests;
+> 2. the user tests the new Hermes and explicitly confirms they are satisfied.
 > **Never delete the old installation automatically.**
 
 ---
@@ -16,7 +16,7 @@
 1. Discover and record every active path: `HERMES_HOME`, configuration, `.env`, Desktop/user-data profile, gateway, shortcuts, autostart, tasks and integrations.
 2. Create a complete, dated and verifiable copy of the old installation and the associated data needed to restore it.
 3. By default, prepare the new Hermes in a separate path. Do not alter the old copy while building the new one.
-4. Install, start and test the new Hermes with the external agent.
+4. Install, start and test the new Hermes through the independent installation process.
 5. Ask the user to open and test the new Hermes on the tasks that matter to them.
 6. Keep the old copy until the user writes explicit authorisation for removal.
 
@@ -48,7 +48,7 @@ The AI must calculate/verify that the copy is complete before starting to change
 
 ### Gate 1 — technical
 
-The external agent confirms:
+The independent installation process confirms:
 
 - the new Hermes starts from the correct paths;
 - gateway/Desktop work, if installed;

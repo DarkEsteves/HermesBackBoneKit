@@ -1,6 +1,6 @@
 """Block self-installation and self-updates in a running Hermes instance.
 
-This plugin is installed by an external agent while the target Hermes is off.
+This plugin is installed by an independent installation process while the target Hermes is off.
 It blocks explicit requests to install/update the target Hermes and blocks the
 normal tool paths used to modify the active Hermes home.
 """
@@ -14,8 +14,8 @@ from typing import Any
 
 BLOCK_MESSAGE = (
     "INSTALL/UPDATE BLOCKED: this Hermes instance is not authorised to install or update "
-    "its own suite. Close this Hermes and use an external agent following "
-    "EXTERNAL_INSTALLER_ONLY.md."
+    "its own suite. Close this Hermes and use the independent installation "
+    "process described in EXTERNAL_INSTALLER_ONLY.md."
 )
 
 _ACTION_RE = re.compile(

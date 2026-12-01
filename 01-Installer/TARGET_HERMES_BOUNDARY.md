@@ -10,15 +10,15 @@ The target Hermes receives only the final approved files after it is closed. It 
 ## How it works
 
 1. The kit stays in a folder **outside** the target Hermes installation.
-2. An external agent is opened independently and explicitly instructed to read `EXTERNAL_INSTALLER_ONLY.md`.
-3. The external agent stops the target Hermes, creates a backup and installs `01-Installer/hermes-self-update-guard` first.
-4. Only then does it install the approved modules/level.
-5. The external agent starts the target Hermes and confirms that self-installation/update requests return a block.
-6. The user tests the new Hermes; future installations or updates continue to be done by the external agent while target Hermes is off.
+2. The independent installation process is started and explicitly given `EXTERNAL_INSTALLER_ONLY.md`.
+3. That process stops the target Hermes, creates a backup and installs `01-Installer/hermes-self-update-guard` first.
+4. Only then does it install the individually approved modules.
+5. It starts the target Hermes and confirms that self-installation/update requests return a block.
+6. The user tests the new Hermes; future installations or updates continue through the independent process while the target Hermes is off.
 
 ## Self-update guard
 
-`hermes-self-update-guard` is installed externally before the target Hermes first starts. When a user asks it to install, update, migrate or reconfigure its own suite, the guard returns an error and directs them to an external agent.
+`hermes-self-update-guard` is installed externally before the target Hermes first starts. When a user asks it to install, update, migrate or reconfigure its own suite, the guard returns an error and directs them to the independent installation process.
 
 The guard also blocks normal write routes into `HERMES_HOME` and mutating Hermes commands. It is not a barrier against someone with direct Windows access; the intended safeguard here is operational: the running Hermes refuses to perform its own installation.
 

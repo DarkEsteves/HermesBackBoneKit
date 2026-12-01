@@ -2,7 +2,7 @@
 
 > Generated from the reference installation on 26 November 2026. It contains **431 active skills**; a further **127** are archived and do not enter the distribution.
 
-> This is a curation inventory, not a source catalog or an installation package. Each entry needs a verified source and must be marked in `SKILL_CATALOG.md` as Included, Optional, Review or Excluded before it can enter a Full Suite.
+> This is a curation inventory, not a source catalog or an installation package. Each entry needs a verified source and must be marked in `SKILL_CATALOG.md` as Included, Optional, Review or Excluded before it can be offered for selection.
 
 ```text
 2o-verification
